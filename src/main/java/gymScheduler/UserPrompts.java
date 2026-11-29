@@ -30,7 +30,8 @@ public class UserPrompts {
         }
         while (true) {
             preferredWorkoutTime = IO
-                    .readln("What time of day do you prefer to work out? (Morning, Afternoon, Evening, Night):\n").toLowerCase();
+                    .readln("What time of day do you prefer to work out? (Morning, Afternoon, Evening, Night):\n")
+                    .toLowerCase();
             if (preferredWorkoutTime.toLowerCase().equals("morning")
                     || preferredWorkoutTime.toLowerCase().equals("afternoon")
                     || preferredWorkoutTime.toLowerCase().equals("evening")
@@ -87,7 +88,8 @@ public class UserPrompts {
             // try to catch invalid dates
             try {
                 date = LocalDate.parse(
-                        IO.readln("Enter the date you want to see avaliable time slots for. (yyyy-MM-dd):\n"),
+                        IO.readln(
+                                "Enter the date of the start of the week you want to see avaliable time slots for. (yyyy-MM-dd):\n"),
                         DateTimeFormatter.ofPattern("yyyy-MM-dd"));
                 break;
             } catch (DateTimeParseException e) {
@@ -96,15 +98,29 @@ public class UserPrompts {
             }
 
         }
-        String day = date.getDayOfWeek().toString();
-        day = day.substring(0, 1).toUpperCase() + day.substring(1).toLowerCase();
-        ArrayList<TimeSlot> recommendedSlots = GymScheduler.findAllSlotsAndRecommend(events, day, date.atStartOfDay(),
-                userPreferences);
-        IO.println("Here are your recommended time slots for " + day + ":");
-        for (int i = 0; i < recommendedSlots.size(); i++) {
-            TimeSlot slot = recommendedSlots.get(i);
-            IO.println(
-                    "Start: " + slot.getStartTime().format(formatter) + " End: " + slot.getEndTime().format(formatter));
+        String day;
+
+        for (int i = 0; i < 7; i++) {
+            LocalDate dateCheck = date.plusDays(i);
+            day = dateCheck.getDayOfWeek().toString();
+            day = day.substring(0, 1).toUpperCase() + day.substring(1).toLowerCase();
+            ArrayList<TimeSlot> recommendedSlots = GymScheduler.findAllSlotsAndRecommend(events, day,
+                    dateCheck.atStartOfDay(),
+                    userPreferences);
+            IO.println("Here are your recommended time slots for " + day + ":");
+            if (recommendedSlots.size() == 0) {
+                IO.println("No avaliable slots on this day");
+            } else {
+                for (int j = 0; j < recommendedSlots.size(); j++) {
+                    TimeSlot slot = recommendedSlots.get(j);
+                    IO.println(
+                            "Start: " + slot.getStartTime().format(formatter) + " End: "
+                                    + slot.getEndTime().format(formatter));
+
+                }
+
+            }
+
         }
 
     }
