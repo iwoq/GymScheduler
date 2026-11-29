@@ -27,8 +27,8 @@ This program accepts preferences from a user and their events. They will then be
   3. Enter your events
   4. Enter the date you want to schedule the gym for
   5. Review recommended times
-Note: All times and dates must follow yyyy-MM-dd HH:mm (24 hour time) or yyyy-MM-dd
-Note: Java 25 or later is required
+  Note: All times and dates must follow yyyy-MM-dd HH:mm (24 hour time) or yyyy-MM-dd
+  Note: Java 25 or later is required
 
 
 
