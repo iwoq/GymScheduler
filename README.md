@@ -1,22 +1,36 @@
 # GymScheduler
-This project aims to retrieve your google calendar and preferences and recommend you a good time to go to the gym.
+This project aims to review your events for the day and your preferences and recommend the best times for you to go to the gym.
 ## The Problem
 Trying to find a good time to go the gym has been difficult. As a college student the schedule can be very full.
 ## How it works
-This program accepts preferences from a user and fetches their google calendar. They will then be given the best possible time to workout. 
+This program accepts preferences from a user and their events. They will then be given the best possible time to workout. 
 ***See Flow Chart***
 ## Tech Stack
 - Language: Java
 - Libraries: 
-  1. Google Calendar API java Library
-  2. Google OAuth Library
-  3. Java Time Library
-- External Tools:
-  1. Google Calendar API
+  1. Java Time API
+  2. Java ArrayList
  ## Future Plans:
 - User Interface
 - Add Events to Calendar
 - Track Workouts
+- Retrieve Events from Google Calendar
+## Setup Instructions
+  1. Clone the Repository, git clone https://github.com/iwoq/GymScheduler.git
+  2. Open the repository in an IDE
+  3. Compile the files, javac *.java
+  4. run UserPrompts, java UserPrompts
+  5. Follow the prompts in the terminal
+## How to use the program
+  1. Enter workout time in minutes
+  2. Enter preferred workout time
+  3. Enter your events
+  4. Enter the date you want to schedule the gym for
+  5. Review recommended times
+Note: All times and dates must follow yyyy-MM-dd HH:mm (24 hour time) or yyyy-MM-dd
+Note: Java 25 or later is required
+
+
 
 ## Author
 Robert Bowling, https://github.com/iwoq
