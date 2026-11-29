@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+
 public class TimeSlot {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
@@ -9,9 +10,11 @@ public class TimeSlot {
         this.endTime = endTime;
         this.day = day;
     }
+
     public String getDay() {
         return this.day;
     }
+
     public LocalDateTime getStartTime() {
         return this.startTime;
     }

@@ -6,9 +6,11 @@ public class UserPreferences {
         this.workoutDuration = workoutDuration;
         this.preferredWorkoutTime = preferredWorkoutTime;
     }
+
     public int getWorkoutDuration() {
         return this.workoutDuration;
     }
+
     public String getPreferredWorkoutTime() {
         return this.preferredWorkoutTime;
     }
