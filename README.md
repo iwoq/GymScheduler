@@ -21,14 +21,16 @@ This program accepts preferences from a user and their events. They will then be
   3. Compile the files, javac *.java
   4. run UserPrompts, java UserPrompts
   5. Follow the prompts in the terminal
+  6. Note: Java 25 or later is required
 ## How to use the program
   1. Enter workout time in minutes
   2. Enter preferred workout time
   3. Enter your events
   4. Enter the date you want to schedule the gym for
   5. Review recommended times
-  Note: All times and dates must follow yyyy-MM-dd HH:mm (24 hour time) or yyyy-MM-dd
-  Note: Java 25 or later is required
+  6. Note: All times and dates must follow yyyy-MM-dd HH:mm (24 hour time) or yyyy-MM-dd
+ 
+  
 
 
 
