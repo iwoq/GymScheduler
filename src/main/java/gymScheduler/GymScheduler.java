@@ -20,11 +20,10 @@ public class GymScheduler {
 
     public static ArrayList<TimeSlot> findAllSlotsAndRecommend(
             ArrayList<CalendarEvent> events,
-            int duration,
             String day,
             LocalDateTime date,
             UserPreferences preferences) {
-
+        int duration = preferences.getWorkoutDuration();
         ArrayList<TimeSlot> available = new ArrayList<>();
         //set start to midnight day 1 and end midnight the next day
         LocalDateTime start = date.toLocalDate().atStartOfDay();
@@ -84,13 +83,13 @@ public class GymScheduler {
             //get hour of the start time
             int hour = slot.getStartTime().getHour();
             //check if the starting hour matches user preferences
-            if (userPreferences.getPreferredWorkoutTime().equals("Morning") && hour >= 6 && hour < 12) {
+            if (userPreferences.getPreferredWorkoutTime().equals("morning") && hour >= 6 && hour < 12) {
                 recommend.add(slot);
-            } else if (userPreferences.getPreferredWorkoutTime().equals("Afternoon") && hour >= 12 && hour < 17) {
+            } else if (userPreferences.getPreferredWorkoutTime().equals("afternoon") && hour >= 12 && hour < 17) {
                 recommend.add(slot);
-            } else if (userPreferences.getPreferredWorkoutTime().equals("Evening") && hour >= 17 && hour < 22) {
+            } else if (userPreferences.getPreferredWorkoutTime().equals("evening") && hour >= 17 && hour < 22) {
                 recommend.add(slot);
-            } else if (userPreferences.getPreferredWorkoutTime().equals("Night") && (hour >= 22 || hour < 6)) {
+            } else if (userPreferences.getPreferredWorkoutTime().equals("night") && (hour >= 22 || hour < 6)) {
                 recommend.add(slot);
             }
         }

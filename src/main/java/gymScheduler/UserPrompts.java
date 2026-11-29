@@ -1,0 +1,108 @@
+import java.util.ArrayList;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.LocalDate;
+public class UserPrompts {
+    public static void main(String[] args) {
+        System.out.println("Welcome to the Gym Scheduler!");
+        ArrayList<CalendarEvent> events = new ArrayList<>();
+        IO.println("Please enter your preferences:\n");
+        String workoutDuration = "";
+        String preferredWorkoutTime = "";
+        int workoutDurationInt = 0;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        while (true) {
+            try {
+                workoutDuration = IO.readln("How long do you want your workouts to be? (In minutes):\n");
+                workoutDurationInt = Integer.parseInt(workoutDuration);
+                if (workoutDurationInt <= 0) {
+                    System.out.println("Please enter a positive number.");
+                    continue;
+                }
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
+        while (true) {
+            preferredWorkoutTime = IO.readln("What time of day do you prefer to work out? (Morning, Afternoon, Evening, Night):\n");
+            if (preferredWorkoutTime.toLowerCase().equals("morning") || preferredWorkoutTime.toLowerCase().equals("afternoon") || preferredWorkoutTime.toLowerCase().equals("evening") || preferredWorkoutTime.toLowerCase().equals("night")) {
+                break;
+            } else {
+                System.out.println("Please enter a valid time of day.");
+            }
+        }
+        UserPreferences userPreferences = new UserPreferences(workoutDurationInt, preferredWorkoutTime);
+        IO.println("Please enter your events for the week. (Enter done when finished):\n");
+        while (true) {
+            String eventName = IO.readln("Enter the name of the event:\n");
+            String start;
+            String end;
+            LocalDateTime startTime;
+            LocalDateTime endTime;
+
+            if (eventName.equals("done")) {
+                break;
+            }
+            try {
+                start = IO.readln("Enter the start time of the event (yyyy-MM-dd HH:mm):\n");
+                startTime = LocalDateTime.parse(start, formatter);
+
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Please enter a valid date and time.");
+                continue;
+            }
+            try {
+                end = IO.readln("Enter the end time of the event (yyyy-MM-dd HH:mm):\n");
+                endTime = LocalDateTime.parse(end, formatter);
+            } catch (DateTimeParseException e) {
+                System.out.println("Please enter a valid date and time.");
+                continue;
+            }
+            if (endTime.isBefore(startTime)) {
+                System.out.println("End time cannot be before start time.");
+                continue;
+            }
+            if (endTime.isEqual(startTime)) {
+                System.out.println("End time cannot be the same as start time.");
+                continue;
+            }
+            CalendarEvent event = new CalendarEvent(eventName, startTime, endTime);
+            events.add(event);
+            
+        }
+        LocalDate date;
+        while (true) {
+            try {
+                date = LocalDate.parse(IO.readln("Enter the date you want to see avaliable time slots for. (yyyy-MM-dd):\n"), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("Please enter a valid date.");
+                continue;
+            }
+            
+        }
+        String day = date.getDayOfWeek().toString();
+        day = day.substring(0, 1).toUpperCase() + day.substring(1).toLowerCase();
+        
+        ArrayList<TimeSlot> recommendedSlots = GymScheduler.findAllSlotsAndRecommend(events, day, date.atStartOfDay(), userPreferences);
+        IO.println("Here are your recommended time slots for " + day + ":");
+        for (int i = 0; i < recommendedSlots.size(); i++) {
+            TimeSlot slot = recommendedSlots.get(i);
+            IO.println("Start: " + slot.getStartTime().format(formatter) + " End: " + slot.getEndTime().format(formatter));
+        }       
+        
+
+
+
+        
+        
+
+      
+
+
+
+    }
+}

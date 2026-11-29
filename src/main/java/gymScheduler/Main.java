@@ -3,6 +3,7 @@ import java.util.ArrayList;
 public class Main {
     
     public static void main(String[] args) {
+        /*
         ArrayList<CalendarEvent> events = new ArrayList<>();
         events.add(new CalendarEvent("Event 1", LocalDateTime.of(2026, 9, 21, 10, 0), LocalDateTime.of(2026, 9, 21, 11, 0)));
         events.add(new CalendarEvent("Event 2", LocalDateTime.of(2026, 9, 21, 7, 0), LocalDateTime.of(2026, 9, 21, 8, 0)));
@@ -27,6 +28,8 @@ public class Main {
             System.out.println(recomended.get(i).getEndTime());
 
         }
+        */
     }
+    
     
 }
