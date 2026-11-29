@@ -62,9 +62,15 @@ public class GymScheduler {
             if (eventStart.isAfter(currentTime)) {
                 long freeMinutes = Duration.between(
                         currentTime, eventStart).toMinutes();
+                // switched from displaying a large chunk to displaying many chunks in that
+                // big chunk that are divided by the duration
                 if (freeMinutes >= duration) {
-                    available.add(
-                            new TimeSlot(currentTime, eventStart, day));
+                    LocalDateTime slotStart = currentTime;
+                    while (Duration.between(slotStart, eventStart).toMinutes() >= duration) {
+                        LocalDateTime slotEnd = slotStart.plusMinutes(duration);
+                        available.add(new TimeSlot(slotStart, slotEnd, day));
+                        slotStart = slotEnd;
+                    }
                 }
             }
             // Update current time
@@ -75,7 +81,14 @@ public class GymScheduler {
         // Check free time after the last event
         long freeMinutes = Duration.between(currentTime, end).toMinutes();
         if (freeMinutes >= duration) {
-            available.add(new TimeSlot(currentTime, end, day));
+            LocalDateTime slotStart = currentTime;
+            // switched from displaying a large chunk to displaying many chunks in that
+            // big chunk that are divided by the duration
+            while (Duration.between(slotStart, end).toMinutes() >= duration) {
+                LocalDateTime slotEnd = slotStart.plusMinutes(duration);
+                available.add(new TimeSlot(slotStart, slotEnd, day));
+                slotStart = slotEnd;
+            }
         }
         // return the recomended slots using the avaliable slots
         return recommendSlots(available, preferences);

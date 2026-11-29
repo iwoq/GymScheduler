@@ -30,7 +30,7 @@ public class UserPrompts {
         }
         while (true) {
             preferredWorkoutTime = IO
-                    .readln("What time of day do you prefer to work out? (Morning, Afternoon, Evening, Night):\n");
+                    .readln("What time of day do you prefer to work out? (Morning, Afternoon, Evening, Night):\n").toLowerCase();
             if (preferredWorkoutTime.toLowerCase().equals("morning")
                     || preferredWorkoutTime.toLowerCase().equals("afternoon")
                     || preferredWorkoutTime.toLowerCase().equals("evening")
@@ -98,7 +98,6 @@ public class UserPrompts {
         }
         String day = date.getDayOfWeek().toString();
         day = day.substring(0, 1).toUpperCase() + day.substring(1).toLowerCase();
-
         ArrayList<TimeSlot> recommendedSlots = GymScheduler.findAllSlotsAndRecommend(events, day, date.atStartOfDay(),
                 userPreferences);
         IO.println("Here are your recommended time slots for " + day + ":");
