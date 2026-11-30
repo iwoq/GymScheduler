@@ -19,10 +19,11 @@ This program accepts preferences from a user and their events. They will then be
 ## Setup Instructions
   1. Clone the Repository, git clone https://github.com/iwoq/GymScheduler.git
   2. Open the repository in an IDE
-  3. Compile the files, javac *.java
-  4. run UserPrompts, java UserPrompts
-  5. Follow the prompts in the terminal
-  6. Note: Java 25 or later is required
+  3. Cd into the gymScheduler folder
+  4. Compile the files, javac *.java
+  5. run UserPrompts, java UserPrompts
+  6. Follow the prompts in the terminal
+  7. Note: Java 25 or later is required
 ## How to use the program
   1. Enter workout time in minutes
   2. Enter preferred workout time
