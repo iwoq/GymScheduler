@@ -99,15 +99,19 @@ public class UserPrompts {
 
         }
         String day;
-
+        //loop through 7 days 
         for (int i = 0; i < 7; i++) {
+            //update date for the next day
             LocalDate dateCheck = date.plusDays(i);
             day = dateCheck.getDayOfWeek().toString();
+            //convert to 1 uppercase in string
             day = day.substring(0, 1).toUpperCase() + day.substring(1).toLowerCase();
+            // get recomendations for current day
             ArrayList<TimeSlot> recommendedSlots = GymScheduler.findAllSlotsAndRecommend(events, day,
                     dateCheck.atStartOfDay(),
                     userPreferences);
             IO.println("Here are your recommended time slots for " + day + ":");
+            //check for no recomendations
             if (recommendedSlots.size() == 0) {
                 IO.println("No avaliable slots on this day");
             } else {
